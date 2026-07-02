@@ -1,4 +1,7 @@
-import { SettingsManager } from "@earendil-works/pi-coding-agent";
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join, resolve } from "node:path";
+import { parse as parseYaml } from "yaml";
 
 export type ModeColorSettings = {
   insert?: string;
@@ -64,9 +67,6 @@ export function readPiVimClipboardMirrorSetting(g: unknown, p: unknown) {
 
 export function readPiVimModeColors(g: unknown, p: unknown) {
   const v = get(p, "modeColors");
-  // Project settings are a whole-setting override. If a project checks in an
-  // invalid modeColors value, fall back to pi-vim defaults instead of leaking a
-  // developer's global colors into that project.
   if (v !== M) return colors(v);
   const w = get(g, "modeColors");
   return colors(w);
@@ -74,10 +74,6 @@ export function readPiVimModeColors(g: unknown, p: unknown) {
 
 export function readPiVimModeChange(g: unknown, p: unknown) {
   void p;
-  // modeChange executes a shell command, so only the user-global settings file
-  // is trusted. Project settings may be checked into a repo; treating them as
-  // executable hook config would let a checkout run arbitrary commands when the
-  // editor changes mode.
   const v = get(g, "modeChange");
   return modeChange(v);
 }
@@ -93,10 +89,35 @@ export function readPiVimBooleanSetting(
   return typeof w === "boolean" ? w : undefined;
 }
 
+function readSettingsFile(filePath: string): Record<string, unknown> {
+  let text: string;
+  try {
+    text = readFileSync(filePath, "utf8");
+  } catch {
+    return {};
+  }
+  let parsed: unknown;
+  try {
+    parsed = filePath.endsWith(".json") ? JSON.parse(text) : parseYaml(text);
+  } catch {
+    return {};
+  }
+  return rec(parsed) ? parsed : {};
+}
+
 function disk(cwd: string): PiVimSettings {
-  const s = SettingsManager.create(cwd),
-    g = s.getGlobalSettings(),
-    p = s.getProjectSettings();
+  const agentDir =
+    process.env.PI_CODING_AGENT_DIR || join(homedir(), ".omp", "agent");
+  const globalDir = resolve(agentDir);
+  const projectDir = join(resolve(cwd), ".omp");
+  const g = {
+    ...readSettingsFile(join(globalDir, "settings.json")),
+    ...readSettingsFile(join(globalDir, "config.yml")),
+  };
+  const p = {
+    ...readSettingsFile(join(projectDir, "settings.json")),
+    ...readSettingsFile(join(projectDir, "config.yml")),
+  };
   return {
     clipboardMirror: readPiVimClipboardMirrorSetting(g, p),
     modeColors: readPiVimModeColors(g, p),

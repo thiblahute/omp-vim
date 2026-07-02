@@ -1,11 +1,12 @@
 {
   "name": "pi-vim",
-  "version": "0.12.1",
-  "description": "Vim-style modal editing for Pi's TUI editor",
+  "version": "0.12.1-omp",
+  "description": "Vim-style modal editing for omp's TUI editor (omp-native port)",
   "type": "module",
   "keywords": [
     "pi-package",
     "pi-extension",
+    "omp-extension",
     "vim",
     "editor"
   ],
@@ -22,33 +23,20 @@
   ],
   "scripts": {
     "build": "echo 'nothing to build'",
-    "format": "biome check --write .",
-    "lint": "biome check . && eslint .",
-    "typecheck": "tsc --noEmit",
-    "test": "node --import tsx/esm --test 'test/**/*.test.ts'",
-    "test:nvim": "node --import tsx/esm --test 'test/nvim-parity*.ts'",
-    "check": "npm run lint && npm run typecheck && npm run test",
-    "pack:check": "node --import tsx/esm script/pack-check.ts",
-    "hooks:install": "lefthook install",
-    "prepublishOnly": "npm run lint && npm run typecheck && npm run pack:check && npm test"
+    "typecheck": "tsc --noEmit"
   },
   "pi": {
     "extensions": [
       "./index.ts"
     ]
   },
-  "devDependencies": {
-    "@biomejs/biome": "2.4.8",
-    "@eslint/js": "^9.25.1",
-    "@types/node": "^24.7.2",
-    "eslint": "^9.25.1",
-    "lefthook": "^2.1.4",
-    "tsx": "^4.19.3",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.31.1"
+  "omp": {
+    "extensions": [
+      "./index.ts"
+    ]
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "*",
-    "@earendil-works/pi-tui": ">=0.74.0"
+    "@oh-my-pi/pi-coding-agent": "*",
+    "@oh-my-pi/pi-tui": "*"
   }
 }
