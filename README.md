@@ -1,36 +1,29 @@
-# pi-vim
+# omp-vim
 
-Modal vim-like editing for Pi's and omp's input prompt. Covers the high-frequency 90% command surface.
+Modal vim-like editing for omp's (Oh My Pi) input prompt. Covers the
+high-frequency 90% command surface.
+
+Forked from [lajarre/pi-vim](https://github.com/lajarre/pi-vim) and ported
+to omp's forked `@oh-my-pi/pi-tui` (which uses hard `#`-private fields and
+a different `Editor` constructor than upstream pi-tui).
 
 ## install
 
-### Pi (original)
-
 ```bash
-pi install npm:pi-vim
-```
-
-Restart Pi after install.
-
-### omp (Oh My Pi)
-
-The `omp-native` branch targets omp's forked `@oh-my-pi/pi-tui` (which uses
-hard `#`-private fields and a different `Editor` constructor). Install from
-the fork:
-
-```bash
-omp plugin install github:thiblahute/pi-vim#omp-native
-```
-
-Then add to `~/.omp/agent/config.yml`:
-
-```yaml
-extensions:
-  - ~/.omp/plugins/node_modules/pi-vim/index.ts
+omp plugin install github:thiblahute/omp-vim
 ```
 
 Restart omp. The mode indicator (`INSERT` / `NORMAL` / `EX`) appears on the
 editor border.
+
+> **Note:** if the plugin doesn't load after install (omp's plugin loader
+> may not pick up the extension entry), add it explicitly to
+> `~/.omp/agent/config.yml`:
+>
+> ```yaml
+> extensions:
+>   - ~/.omp/plugins/node_modules/omp-vim/index.ts
+> ```
 
 ## configure
 

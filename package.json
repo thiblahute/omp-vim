@@ -1,19 +1,19 @@
 {
-  "name": "pi-vim",
-  "version": "0.12.1-omp",
-  "description": "Vim-style modal editing for omp's TUI editor (omp-native port)",
+  "name": "omp-vim",
+  "version": "0.1.0",
+  "description": "Vim-style modal editing for omp's TUI editor",
   "type": "module",
   "keywords": [
+    "omp-extension",
     "pi-package",
     "pi-extension",
-    "omp-extension",
     "vim",
     "editor"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lajarre/pi-vim.git"
+    "url": "git+https://github.com/thiblahute/omp-vim.git"
   },
   "files": [
     "*.ts",
@@ -25,12 +25,12 @@
     "build": "echo 'nothing to build'",
     "typecheck": "tsc --noEmit"
   },
-  "pi": {
+  "omp": {
     "extensions": [
       "./index.ts"
     ]
   },
-  "omp": {
+  "pi": {
     "extensions": [
       "./index.ts"
     ]
