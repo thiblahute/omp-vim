@@ -98,7 +98,7 @@ npm run hooks:install
 
 - **192 commands**: motions, operators, counts, text objects, undo/redo, ex quit
 - **sub-µs word motions** via precomputed boundary cache (~4ms startup, ~150KB memory)
-- **0 dependencies**
+- **1 dependency**: `yaml`, for parsing `config.yml`
 
 ## 30-second quickstart
 
